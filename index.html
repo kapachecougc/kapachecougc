@@ -38,7 +38,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{background:var(--paper);color:var(--text);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:var(--paper);color:var(--text);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--text);outline-offset:3px;border-radius:4px}
@@ -73,25 +73,6 @@ section{padding-block:clamp(72px,10vw,128px)}
 .btn-yellow:hover{background:var(--on-dark);border-color:var(--on-dark)}
 .btn-dark{background:var(--ink);color:var(--on-dark);border-color:var(--ink)}
 .btn-dark:hover{background:var(--ink-2)}
-
-/* faixa black friday */
-.bf{background:var(--marker);color:var(--ink);position:relative;overflow:hidden;border-bottom:1px solid #0b0b0a22}
-.bf a{display:flex;align-items:center;text-decoration:none;color:inherit;height:40px}
-.bf-track{display:flex;width:max-content;animation:bfMove 60s linear infinite}
-.bf:hover .bf-track{animation-play-state:paused}
-.bf-set{display:flex;align-items:center;gap:12px;padding-right:56px;white-space:nowrap}
-.bf-set b{font:600 .76rem/1 var(--f-body);letter-spacing:.18em;text-transform:uppercase}
-.bf-set .n{display:inline-grid;place-items:center;min-width:2.1em;height:26px;padding:0 6px;margin-right:6px;background:var(--ink);color:var(--note);border-radius:6px;font:700 .95rem/1 var(--f-type);letter-spacing:0;font-variant-numeric:tabular-nums;animation:bfPop 2.4s cubic-bezier(.3,1.6,.5,1) infinite}
-.bf-set .h{font-family:var(--f-hand);font-size:1.35rem;line-height:1}
-.bf-set b em{font-style:normal;font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-.bf-set .dot{width:8px;height:8px;border-radius:50%;background:var(--rec);animation:rec 1.4s ease-in-out infinite}
-.bf-set .star{font-size:.9rem;opacity:.7}
-@keyframes bfMove{to{transform:translateX(-50%)}}
-@keyframes bfPop{0%,70%,100%{transform:none}78%{transform:scale(1.18) rotate(-4deg)}86%{transform:scale(.96) rotate(2deg)}}
-.bf::before,.bf::after{content:"";position:absolute;top:0;bottom:0;width:40px;z-index:1;pointer-events:none}
-.bf::before{left:0;background:linear-gradient(90deg,var(--marker),transparent)}
-.bf::after{right:0;background:linear-gradient(-90deg,var(--marker),transparent)}
-
 
 /* faixa de nichos */
 .niche-strip{background:var(--ink);color:var(--on-dark-muted);overflow:hidden;border-top:1px solid #ffffff1f;border-bottom:1px solid #ffffff1f;padding-block:16px;position:relative;z-index:1;box-shadow:0 14px 30px -18px #000}
@@ -545,9 +526,6 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
   <filter id="torn"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="10"/></filter>
 </svg>
 
-<div class="bf" id="bf" role="region" aria-label="Black Friday">
-  <a href="#contato"><span class="sr-only">Agenda aberta para Black Friday %.</span><span class="bf-track" aria-hidden="true"><span class="bf-set"><span class="dot"></span><b>Agenda aberta para <em>Black Friday</em> %</b></span><span class="bf-set"><span class="dot"></span><b>Agenda aberta para <em>Black Friday</em> %</b></span><span class="bf-set"><span class="dot"></span><b>Agenda aberta para <em>Black Friday</em> %</b></span><span class="bf-set"><span class="dot"></span><b>Agenda aberta para <em>Black Friday</em> %</b></span><span class="bf-set"><span class="dot"></span><b>Agenda aberta para <em>Black Friday</em> %</b></span><span class="bf-set"><span class="dot"></span><b>Agenda aberta para <em>Black Friday</em> %</b></span><span class="bf-set"><span class="dot"></span><b>Agenda aberta para <em>Black Friday</em> %</b></span><span class="bf-set"><span class="dot"></span><b>Agenda aberta para <em>Black Friday</em> %</b></span><span class="bf-set"><span class="dot"></span><b>Agenda aberta para <em>Black Friday</em> %</b></span><span class="bf-set"><span class="dot"></span><b>Agenda aberta para <em>Black Friday</em> %</b></span><span class="bf-set"><span class="dot"></span><b>Agenda aberta para <em>Black Friday</em> %</b></span><span class="bf-set"><span class="dot"></span><b>Agenda aberta para <em>Black Friday</em> %</b></span><span class="bf-set"><span class="dot"></span><b>Agenda aberta para <em>Black Friday</em> %</b></span><span class="bf-set"><span class="dot"></span><b>Agenda aberta para <em>Black Friday</em> %</b></span><span class="bf-set"><span class="dot"></span><b>Agenda aberta para <em>Black Friday</em> %</b></span><span class="bf-set"><span class="dot"></span><b>Agenda aberta para <em>Black Friday</em> %</b></span></span></a>
-</div>
 <nav class="nav" aria-label="Principal">
   <div class="wrap">
     <a class="brand" href="#topo" aria-label="Karine Pacheco, UGC Creator, voltar ao topo">UGC Creator</a>
@@ -866,10 +844,6 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
 </dialog>
 
 <script>
-(()=>{ // esconde a faixa depois da Black Friday (27/11/2026)
-  const bf=document.getElementById('bf'); if(!bf) return;
-  if(new Date()>=new Date('2026-11-28T00:00:00-03:00')) bf.remove();
-})();
 (()=>{const nav=document.querySelector('.nav'),b=document.getElementById('burger');
  const set=o=>{if(o)document.getElementById('mnav').style.top=Math.round(nav.getBoundingClientRect().bottom)+'px';nav.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')};
  b.addEventListener('click',()=>set(!nav.classList.contains('open')));
