@@ -818,7 +818,7 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
         <div class="f"><label for="f-marca">Marca / empresa</label><input id="f-marca" name="marca" autocomplete="organization" required><span class="err"></span></div>
         <div class="f"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" required><span class="err"></span></div>
         <div class="f"><label for="f-whats">WhatsApp</label><input id="f-whats" name="whats" type="tel" autocomplete="tel" placeholder="(11) 90000-0000"><span class="err"></span></div>
-        <div class="f full"><label for="f-nicho">Nicho</label><select id="f-nicho" name="nicho"><option>Beauty &amp; Skincare</option><option>Wellness &amp; Saúde</option><option>Lifestyle</option><option>Apps &amp; marcas digitais</option><option>Outro</option></select><span class="err"></span></div>
+        <div class="f full"><label for="f-nicho">Nicho</label><select id="f-nicho" name="nicho"><option>Lifestyle</option><option>Beauty &amp; Skincare</option><option>Wellness &amp; Saúde</option><option>Tech e Apps</option><option>Outro</option></select><span class="err"></span></div>
         <div class="f full"><label for="f-msg">Mensagem</label><textarea id="f-msg" name="msg" placeholder="Produto, objetivo da campanha, prazos..." required></textarea><span class="err"></span></div>
         <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <div class="actions"><button class="btn btn-dark" type="submit" id="send-btn">Enviar <span aria-hidden="true">→</span></button><span class="send-status" id="send-status" role="status" aria-live="polite"></span></div>
@@ -852,6 +852,15 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
 const EMAIL="contatoka.paxeco@gmail.com", WHATS="5511933847594";
 // Portfólio: para adicionar um vídeo, inclua um item na lista do nicho certo.
 const PORTFOLIO = {
+  "Lifestyle": [
+    {fmt:"Review", title:"Review", brand:"Liquidiz", src:"v4.mp4", poster:"p4.jpg"},
+    {fmt:"Review", title:"Tasty Whey", brand:"Adaptogen", src:"v7.mp4", poster:"p7.jpg"},
+    {fmt:"Unboxing", title:"Unboxing", brand:"Hocus Pocus", src:"v12.mp4", poster:"p12.jpg"},
+    {fmt:"Review", title:"Protetor solar", brand:"Ollie", src:"v13.mp4", poster:"p13c.jpg"},
+    {fmt:"Rotina com produto", title:"Lifestyle", brand:"Principia", src:"v14.mp4", poster:"p14c.jpg"},
+    {fmt:"Storytelling", title:"Marmitinhas", brand:"Maria Fit", src:"v15.mp4", poster:"p15.jpg"},
+    {fmt:"Unboxing", title:"Brinde", brand:"Maria Fit", src:"v16.mp4", poster:"p16.jpg"}
+  ],
   "Beauty & Skincare": [
     {fmt:"Unboxing", title:"Lip Sleeping Mask", brand:"Laneige", src:"v1.mp4", poster:"p1.jpg"},
     {fmt:"Rotina com produto", title:"Lip Sleeping Mask", brand:"Laneige", src:"v3.mp4", poster:"p3.jpg"},
@@ -867,18 +876,8 @@ const PORTFOLIO = {
     {fmt:"Rotina com produto", title:"Sessão de cinema", brand:"Liquidiz", src:"v6.mp4", poster:"p6c.jpg"},
     {fmt:"Review", title:"Tasty Whey", brand:"Adaptogen", src:"v7.mp4", poster:"p7.jpg"}
   ],
-  "Lifestyle": [
-    {fmt:"Review", title:"Review", brand:"Liquidiz", src:"v4.mp4", poster:"p4.jpg"},
-    {fmt:"Review", title:"Tasty Whey", brand:"Adaptogen", src:"v7.mp4", poster:"p7.jpg"},
-    {fmt:"Unboxing", title:"Unboxing", brand:"Hocus Pocus", src:"v12.mp4", poster:"p12.jpg"},
-    {fmt:"Review", title:"Protetor solar", brand:"Ollie", src:"v13.mp4", poster:"p13c.jpg"},
-    {fmt:"Rotina com produto", title:"Lifestyle", brand:"Principia", src:"v14.mp4", poster:"p14c.jpg"},
-    {fmt:"Storytelling", title:"Marmitinhas", brand:"Maria Fit", src:"v15.mp4", poster:"p15.jpg"},
-    {fmt:"Unboxing", title:"Brinde", brand:"Maria Fit", src:"v16.mp4", poster:"p16.jpg"}
-  ],
-  "Apps & marcas digitais": [
-    {fmt:"Storytelling", title:"Marmitinhas", brand:"Maria Fit", src:"v15.mp4", poster:"p15.jpg"},
-    {fmt:"Unboxing", title:"Brinde", brand:"Maria Fit", src:"v16.mp4", poster:"p16.jpg"}
+  "Tech e Apps": [
+    {fmt:"Storytelling", title:"Marmitinhas", brand:"Maria Fit", src:"v15.mp4", poster:"p15.jpg"}
   ]
 };
 // Ordem: os vídeos listados aqui aparecem primeiro, nessa sequência; o resto vem depois, mesclado.
@@ -886,7 +885,7 @@ const ORDER = {
   "Todos": ["v14.mp4","v13.mp4","v2.mp4","v3.mp4","v4.mp4","v9.mp4","v7.mp4"],
   "Beauty & Skincare": ["v11.mp4","v10.mp4","v9.mp4"],
   "Wellness & Saúde": ["v2.mp4","v4.mp4","v7.mp4"],
-  "Lifestyle": ["v14.mp4","v13.mp4","v12.mp4","v4.mp4","v7.mp4"]
+  "Lifestyle": ["v14.mp4","v13.mp4","v12.mp4","v15.mp4","v4.mp4","v7.mp4"]
 };
 const CAN_EMBED=!/claude|anthropic/i.test(location.hostname);
 const tabsEl=document.getElementById('tabs'), track=document.getElementById('track');
